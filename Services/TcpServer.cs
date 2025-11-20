@@ -1,16 +1,22 @@
+namespace TcpServerDemo.Services;
+using System;
 using System.Net;
 using System.Net.Sockets;
+using System.Threading;
+using System.Threading.Tasks;
 
-namespace TcpServerDemo.Services;
+
 
 public class TcpServer
 {
     private readonly int _port;
+    private readonly MySqlService _db;
     private TcpListener? _listener;
 
-    public TcpServer(int port)
+    public TcpServer(int port, MySqlService db)
     {
         _port = port;
+        _db = db;
     }
 
     public async Task StartAsync(CancellationToken cancellationToken)
@@ -25,13 +31,13 @@ public class TcpServer
             var client = await _listener.AcceptTcpClientAsync(cancellationToken);
             Console.WriteLine("Cliente conectado");
 
-            _ = HandleClientAsync(client); // Ejecuta en segundo plano
+            _ = HandleClientAsync(client);
         }
     }
 
     private async Task HandleClientAsync(TcpClient client)
     {
-        using var handler = new ClientHandler(client);
+        using var handler = new ClientHandler(client, _db);
         await handler.ProcessAsync();
         Console.WriteLine("Cliente desconectado");
     }

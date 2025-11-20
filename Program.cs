@@ -2,10 +2,14 @@ using TcpServerDemo.Services;
 
 const int puerto = 50000;
 
-var server = new TcpServer(puerto);
+// Cadena de conexión a MySQL en el host desde Docker
+string connectionString =
+    "Server=host.docker.internal;Database=scannerQR;User ID=sistemas;Password=U3cat3p3c;";
 
-Console.WriteLine("Iniciando servidor.");
-Console.Writeline("CTL + C para cerrar");
+var db = new MySqlService(connectionString);
+var server = new TcpServer(puerto, db);
+
+Console.WriteLine("Iniciando servidor.\nPresiona Ctrl+C para salir.");
 
 var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (sender, e) =>

@@ -20,55 +20,37 @@ public class ClientHandler : IDisposable
         var stream = _client.GetStream();
         byte[] buffer = new byte[1024];
 
-        try
+        int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length);
+        if (bytesRead > 0)
         {
-            while (_client.Connected)
+            string matricula = Encoding.UTF8.GetString(buffer, 0, bytesRead).Trim();
+            Console.WriteLine($"Matrícula recibida: {matricula}");
+
+            // Buscar alumno en la base de datos
+            var alumno = await _db.BuscarAlumnoPorMatriculaAsync(matricula);
+
+            string respuesta;
+
+            if (alumno is null)
             {
-                int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length);
-
-                if (bytesRead == 0)
-                {
-                    // Cliente cerró la conexión
-                    break;
-                }
-
-                string matricula = Encoding.UTF8.GetString(buffer, 0, bytesRead).Trim();
-                Console.WriteLine($"Matrícula recibida: {matricula}");
-
-                var alumno = await _db.BuscarAlumnoPorMatriculaAsync(matricula);
-
-                string respuesta;
-
-                if (alumno is null)
-                {
-                    respuesta = "NO_ENCONTRADO";
-                    Console.WriteLine("Alumno no encontrado en la base de datos.");
-                }
-                else
-                {
-                    var (nombre, duracion) = alumno.Value;
-                    Console.WriteLine($"Alumno encontrado: Nombre = {nombre}, Duración = {duracion}");
-                    respuesta = $"OK:{nombre}|{duracion}";
-                }
-
-                byte[] responseBytes = Encoding.UTF8.GetBytes(respuesta);
-                await stream.WriteAsync(responseBytes);
+                respuesta = "NO_ENCONTRADO\n";
             }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error con el cliente: {ex.Message}");
-        }
-        finally
-        {
-            Console.WriteLine("Cliente desconectado");
-            Dispose();
+            else
+            {
+                var (nombre, duracion) = alumno.Value;
+                respuesta = $"{nombre}, {matricula}, {duracion}\n";
+            }
+
+            // Mostrar en la consola exactamente lo que se enviará al cliente
+            Console.WriteLine($"Enviando al cliente: {respuesta.TrimEnd()}");
+
+            byte[] responseBytes = Encoding.UTF8.GetBytes(respuesta);
+            await stream.WriteAsync(responseBytes);
         }
     }
 
     public void Dispose()
     {
-        _client?.Close();
-        _client?.Dispose();
+        _client.Close();
     }
 }

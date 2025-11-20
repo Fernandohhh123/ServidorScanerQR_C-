@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/servidorQR/app.csproj": {}
+    "/home/servidor/Documents/servidorQR/app.csproj": {}
   },
   "projects": {
-    "/home/servidorQR/app.csproj": {
+    "/home/servidor/Documents/servidorQR/app.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/servidorQR/app.csproj",
+        "projectUniqueName": "/home/servidor/Documents/servidorQR/app.csproj",
         "projectName": "app",
-        "projectPath": "/home/servidorQR/app.csproj",
-        "packagesPath": "/root/.nuget/packages/",
-        "outputPath": "/home/servidorQR/obj/",
+        "projectPath": "/home/servidor/Documents/servidorQR/app.csproj",
+        "packagesPath": "/home/servidor/.nuget/packages/",
+        "outputPath": "/home/servidor/Documents/servidorQR/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/root/.nuget/NuGet/NuGet.Config"
+          "/home/servidor/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,11 +32,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -64,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.416/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.121/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

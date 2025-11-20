@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/servidorQR/app/app.csproj": {}
+    "/home/servidorQR/app.csproj": {}
   },
   "projects": {
-    "/home/servidorQR/app/app.csproj": {
+    "/home/servidorQR/app.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/servidorQR/app/app.csproj",
+        "projectUniqueName": "/home/servidorQR/app.csproj",
         "projectName": "app",
-        "projectPath": "/home/servidorQR/app/app.csproj",
+        "projectPath": "/home/servidorQR/app.csproj",
         "packagesPath": "/root/.nuget/packages/",
-        "outputPath": "/home/servidorQR/app/obj/",
+        "outputPath": "/home/servidorQR/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/root/.nuget/NuGet/NuGet.Config"

@@ -2,12 +2,14 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
+const int puerto = 50000;
+
 // Crea un servidor TCP que escucha en todas las interfaces (0.0.0.0) en el puerto 9000
-var listener = new TcpListener(IPAddress.Any, 9000);
+var listener = new TcpListener(IPAddress.Any, puerto);
 
 // Inicia el servidor
 listener.Start();
-Console.WriteLine("Servidor TCP escuchando en el puerto 9000...");
+Console.WriteLine("Servidor TCP escuchando en el puerto " + puerto);
 
 
 Console.WriteLine("Cerrar con CTL+C");
